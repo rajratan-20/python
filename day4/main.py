@@ -50,7 +50,7 @@ def cart_total():
     items = 0
     for product_id, quantity in cart.items():
         price = products[product_id]["price"]
-        total = price * quantity
+        total = total + (price * quantity)
         items = items + quantity
     return {"items": items, "total": total}
 
@@ -143,10 +143,10 @@ def search(q: str):
 def recently_bought():
     unique = set()
     for product_id in (recent_orders):
-        unique.add(products[product_id]["name"])
+         unique.add(products[product_id]["name"])
 
          
-        return {"recently_bought":sorted(unique)}
+    return {"recently_bought": sorted(unique)}
       
 
 
