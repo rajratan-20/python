@@ -85,12 +85,13 @@ def mask_phone(phone: str):
     masked = ""
     # Hide every digit except the last 4
     for i in range(len(phone)):
-        if i < 4:
+        if i < len(phone) - 4:
             masked = masked + "*"
         else:
             masked = masked + phone[i]
+            
     return {"masked": masked}
-
+             
 
 # Ticket 6
 @app.get("/budget-buy")
@@ -103,7 +104,7 @@ def budget_buy(product_id: str, budget: int):
     count = 0
     spent = 0
     # Keep buying one more while the next one still fits in the budget
-    while spent <= budget:
+    while spent + price <= budget:
         spent = spent + price
         count = count + 1
     return {"product": products[product_id]["name"], "count": count,
@@ -116,7 +117,7 @@ def in_stock():
     available = []
     for product in products.values():
         if product["stock"] == 0:
-            break
+            continue
         available.append(product["name"])
     return {"in_stock": available}
 
@@ -127,11 +128,13 @@ def search(q: str):
     q = q.strip().lower()
     result = "No product found"
     checked = 0
+    
     for product_id, product in products.items():
+        
         checked = checked + 1
         if q in product["name"].lower():
             result = product_id + " - " + product["name"]
-        break
+            break
     return {"result": result, "products_checked": checked}
 
 
@@ -139,9 +142,12 @@ def search(q: str):
 @app.get("/recently-bought")
 def recently_bought():
     unique = set()
-    for product_id in recent_orders:
-        unique = unique.add(products[product_id]["name"])
-    return {"recently_bought": sorted(unique)}
+    for product_id in (recent_orders):
+        unique.add(products[product_id]["name"])
+
+         
+        return {"recently_bought":sorted(unique)}
+      
 
 
 # Ticket 10
@@ -150,7 +156,7 @@ def category_count():
     counts = {}
     for product in products.values():
         category = product["category"]
-        if category not in counts:
+        if category  in counts:
             counts[category] = counts[category] + 1
         else:
             counts[category] = 1
