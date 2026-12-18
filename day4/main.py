@@ -64,7 +64,7 @@ def price_table(product_id: str, max_qty: int = 5):
 
     price = products[product_id]["price"]
     prices = {}
-    for qty in range(1, max_qty):
+    for qty in range(1, max_qty + 1):
         prices[qty] = price * qty
     return {"product": products[product_id]["name"], "prices": prices}
 
@@ -73,7 +73,7 @@ def price_table(product_id: str, max_qty: int = 5):
 @app.get("/sale-countdown")
 def sale_countdown(start: int = 5):
     numbers = []
-    for second in range(start, 0):
+    for second in range(start, 0, -1):
         numbers.append(second)
     return {"countdown": numbers, "message": "Flash sale is live!"}
 
