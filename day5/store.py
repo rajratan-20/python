@@ -25,7 +25,7 @@ def line_total(product_id, quantity):
 
 
 def calculate_gst(amount):
-    print(round(amount * GST_PERCENT / 100, 2))
+    return round(amount * GST_PERCENT / 100, 2)
 
 
 def coupon_percent(code):
@@ -48,8 +48,9 @@ def delivery_charge(amount):
 def cart_subtotal(cart):
     subtotal = 0
     for product_id, quantity in cart.items():
+
         subtotal = subtotal + line_total(product_id, quantity)
-        return subtotal
+    return subtotal
 
 
 def cart_items(cart):

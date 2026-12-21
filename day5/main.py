@@ -58,7 +58,7 @@ def checkout(product_id: str, quantity: int = 1, coupon: str = ""):
 
     subtotal = line_total(product_id, quantity)
     percent = coupon_percent(coupon)
-    after_discount = apply_discount(percent, subtotal)
+    after_discount = apply_discount(subtotal, percent)
     delivery = delivery_charge(after_discount)
     total = round(after_discount + delivery, 2)
     return {"subtotal": subtotal, "discount_percent": percent,
