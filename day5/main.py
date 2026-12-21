@@ -23,14 +23,14 @@ def home():
 # Ticket 1
 @app.get("/welcome")
 def welcome(name: str):
-    message = make_greeting()
+    message = make_greeting(name)
     return {"message": message}
 
 
 # Ticket 2
 @app.get("/products/{product_id}")
 def get_product(product_id: str):
-    clean_id(product_id)
+    product_id = clean_id(product_id).upper()
     if product_id in products:
         return products[product_id]
     return {"error": "Product not found"}
@@ -41,7 +41,7 @@ def get_product(product_id: str):
 def price_with_gst(product_id: str):
     product_id = clean_id(product_id)
     if product_id not in products:
-        return {"error": "Product not found"}
+        return{"error": "Product not found"}
 
     price = products[product_id]["price"]
     gst = calculate_gst(price)
@@ -63,12 +63,13 @@ def checkout(product_id: str, quantity: int = 1, coupon: str = ""):
     total = round(after_discount + delivery, 2)
     return {"subtotal": subtotal, "discount_percent": percent,
             "after_discount": after_discount, "delivery": delivery, "total": total}
-
+     
 
 # Ticket 5
 @app.get("/cart")
 def view_cart():
+    items = cart_items(cart)
     subtotal = cart_subtotal(cart)
     delivery = delivery_charge(subtotal)
-    return {"items": cart_items(cart), "subtotal": subtotal,
+    return {"items": items, "subtotal": subtotal,
             "delivery": delivery, "total": subtotal + delivery}
