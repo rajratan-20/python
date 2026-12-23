@@ -23,3 +23,5 @@ products = {
         {"id": 303, "name": "Math", "price": 200}
     ]
 }
+
+carts = []

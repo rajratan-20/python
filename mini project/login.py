@@ -1,7 +1,4 @@
 
-
-
-
 def login_id():
  print("="*20)
 print(" Login")
