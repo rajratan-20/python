@@ -30,7 +30,7 @@ def welcome(name: str):
 # Ticket 2
 @app.get("/products/{product_id}")
 def get_product(product_id: str):
-    product_id = clean_id(product_id).upper()
+    product_id = clean_id(product_id)
     if product_id in products:
         return products[product_id]
     return {"error": "Product not found"}
@@ -68,8 +68,7 @@ def checkout(product_id: str, quantity: int = 1, coupon: str = ""):
 # Ticket 5
 @app.get("/cart")
 def view_cart():
-    items = cart_items(cart)
     subtotal = cart_subtotal(cart)
     delivery = delivery_charge(subtotal)
-    return {"items": items, "subtotal": subtotal,
+    return {"items": cart_items(cart), "subtotal": subtotal,
             "delivery": delivery, "total": subtotal + delivery}
