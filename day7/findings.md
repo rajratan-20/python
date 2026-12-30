@@ -36,12 +36,25 @@ PUT needs all the product details but PATCH updates only the fields we send
 ## Part 2: Inside a request and a response
 
 1. In the **Curl** box of a POST request, write down the method, the URL, one header and the body.
-
+---Method: POST
+---URL: /products/P106
+---Header: Content-Type: application/json
+---Body: {"name": "Cotton Shirt", "price": 20, "category": "fashion"}
 
 2. What is the first line of the `curl -i` output? What are its three parts?
+---HTTP/1.1 200 OK
+here  HTTP/1.1 is version , 200 is status code , OK is status message
 3. What is the `content-type` of the response? What does it tell the client?
+---Content-Type: application/json
+   it tells the client that the response body is in JSON(JavaScript Object Notation) format ,json is a lightweight data exchange format.
 4. What status code did `DELETE /products` give, and why?
+
 5. Copy one line from the server's log and point out the method, the path and the status code.
+It gave a 405 Method Not Allowed error bcz /products only supports the GET method, You can not delete the whole list using this(http://127.0.0.1:8000/products) URL. To delete a product you need to include its ID, like /products/{product_id}
+
+
+
+
 6. In the browser's Network tab, what is the **Request Method** and **Status Code** of `/products/P103`?
 7. `/products/P999` and `/productz` are both 404. Who wrote each message, and why are they different?
 

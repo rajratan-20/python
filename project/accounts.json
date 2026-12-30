@@ -1,0 +1,35 @@
+{
+    "string": {
+        "username": "string",
+        "email": "string",
+        "phone_No": "string",
+        "password": "string",
+        "city": "string"
+    },
+    "Raj": {
+        "email": "raj@gmail.com",
+        "phone_No": "1234567890",
+        "password": "12345678",
+        "city": "mumbai"
+    },
+    "raja": {
+        "email": "rajratan@gmaail.com",
+        "phone_No": "1111111111",
+        "password": "Raja@1010",
+        "city": "pune"
+    },
+    "abc": {
+        "email": "abc@gmail.com",
+        "phone_No": "0000000000",
+        "password": "abc123",
+        "city": "pune",
+        "is_login": false
+    },
+    "kunal": {
+        "email": "kunal@gmail",
+        "phone_No": "1212121212",
+        "password": "12301230",
+        "city": "mum",
+        "is_login": false
+    }
+}
